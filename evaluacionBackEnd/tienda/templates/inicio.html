@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #fff5f5; margin: 0; padding: 0; }
+    header { background-color: #b71c1c; color: white; padding: 20px; text-align: center; }
+    nav { background-color: #d32f2f; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { color: #ffcdd2; }
+    .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 20px; }
+    .card { background-color: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 15px; text-align: center; border: 2px solid #e57373; }
+    .card img { width: 100%; border-radius: 8px; height: 200px; object-fit: cover; }
+    .card h3 { margin: 10px 0 5px; color: #b71c1c; }
+    .card p { color: #616161; }
+    .btn { display: inline-block; background-color: #c62828; color: white; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+    .btn:hover { background-color: #ef5350; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tienda de Tecnología</h1>
+  </header>
+
+  <nav>
+    <a href="{% url 'inicio' %}">Inicio</a>
+    <a href="{% url 'categoria' 'Celulares' %}">Celulares</a>
+    <a href="{% url 'categoria' 'Computadoras' %}">Computadoras</a>
+  </nav>
+
+  <section class="container">
+    {% for producto in productos %}
+    <div class="card">
+      <img src="{{ producto.imagen }}" width="100">
+      <h3>{{ producto.nombre }}</h3>
+      <p>${{ producto.precio }}</p>
+      <p><strong>{{ producto.categoria }}</strong></p>
+      <a class="btn" href="{% url 'producto' producto.id %}">Ver detalle</a>
+    </div>
+    {% endfor %}
+  </section>
+</body>
+</html>
